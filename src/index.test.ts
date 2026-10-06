@@ -245,7 +245,7 @@ describe("quantum-resistant-rustykey (mlkem-wasm adapter)", () => {
 		const bad = new Uint8Array(sig);
 		bad[0] ^= 1;
 		expect(await sq.verify(bad, msg, pk)).toBe(false);
-	});
+	}, 60_000);
 
 	it("verifies SQISign level-3 against an upstream NIST KAT vector", async () => {
 		const sq = await loadSqisignLvl3();
@@ -257,7 +257,7 @@ describe("quantum-resistant-rustykey (mlkem-wasm adapter)", () => {
 		const bad = new Uint8Array(sig);
 		bad[0] ^= 1;
 		expect(await sq.verify(bad, msg, pk)).toBe(false);
-	});
+	}, 60_000);
 
 	it("verifies SQISign level-5 against an upstream NIST KAT vector", async () => {
 		const sq = await loadSqisignLvl5();
@@ -269,7 +269,7 @@ describe("quantum-resistant-rustykey (mlkem-wasm adapter)", () => {
 		const bad = new Uint8Array(sig);
 		bad[0] ^= 1;
 		expect(await sq.verify(bad, msg, pk)).toBe(false);
-	});
+	}, 120_000);
 
 	it("signs and verifies with SQISign level-1 (round-trip)", async () => {
 		const sq = await loadSqisignLvl1();

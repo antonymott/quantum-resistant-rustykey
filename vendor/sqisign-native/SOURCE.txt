@@ -2,20 +2,41 @@ SQISign (the-sqisign) source snapshot
 =====================================
 
 Source: https://github.com/SQISign/the-sqisign
+Pin: tag `nist-v3` (commit 6d017708db403bf83977fa70770fc4f7f9e9ff21)
+Specification: SQIsign Version 3.0 (2026-09-01)
+
+Parameter sets (NIST levels I / III / V):
+
+- `p324_3` — SQIsign-L1 — pk 83 / sk 270 / sig 200
+- `p500_27` — SQIsign-L3 — pk 129 / sk 417 / sig 306
+- `p664_17` — SQIsign-L5 — pk 169 / sk 549 / sig 406
 
 Acquisition method:
-- `git clone --depth 1 https://github.com/SQISign/the-sqisign.git`
-- `KAT/` directory omitted from this tree (large fixtures; vectors for tests are inlined from upstream `KAT/PQCsignKAT_353_SQIsign_lvl1.rsp`).
+- `git clone --depth 1 --branch nist-v3 https://github.com/SQISign/the-sqisign.git`
+- `KAT/` directory omitted from this tree (large fixtures; count=0 vectors for tests
+  are inlined in `src/sqisign-kat-lvl1.ts` from
+  `KAT/PQCsignKAT_270_SQIsign_p324_3.rsp`,
+  `KAT/PQCsignKAT_417_SQIsign_p500_27.rsp`,
+  `KAT/PQCsignKAT_549_SQIsign_p664_17.rsp`).
 - `.git` metadata removed after vendoring
+- top-level `apps/`, `test/`, and `integration/` omitted (not required to
+  configure/build the static libraries used for WASM)
 
 Pruning (this repo):
-- Removed upstream `apps/`, `test/`, `scripts/`, and doc-only files (`README.md`, `DEVELOPERS.md`, `Doxyfile*`) — not needed to configure/build the static libraries used for WASM.
-- Root `CMakeLists.txt` is patched to skip `add_subdirectory(apps)` and `add_subdirectory(test)`.
+- Root `CMakeLists.txt` is patched to skip `add_subdirectory(apps)` and
+  `add_subdirectory(test)`.
+- In-module `add_subdirectory(test)` calls are wrapped in `if(ENABLE_TESTS)`
+  so `ENABLE_TESTS=OFF` does not try to build harnesses under Emscripten.
 
 If `wasm/build-sqisign-cmake` was created by Docker as root and your user cannot delete it, remove it with:
 `docker run --rm -v "<repo>:/work" emscripten/emsdk:3.1.51 rm -rf /work/wasm/build-sqisign-cmake`
 
 Build notes:
-- This package compiles **SQIsign levels 1, 3, and 5** with `SQISIGN_BUILD_TYPE=ref`, `GMP_LIBRARY=MINI` (bundled mini-gmp), and the **test** RNG path (`RANDOMBYTES_C` / CTR-DRBG) so signing and key generation are seeded from JavaScript (`randombytes_init`) instead of relying on OS entropy inside WASM.
-- Reproducibility anchor: `vendor.lock.json` → `sqisign-native.treeHash` (content hash of this tree; upstream git metadata removed on vendoring).
-- License and third-party notices remain in the vendored upstream files (`LICENSE`, `NOTICE`).
+- This package compiles **SQIsign L1/L3/L5** (`p324_3` / `p500_27` / `p664_17`)
+  with `SQISIGN_BUILD_TYPE=ref` and the **test** RNG path (`RANDOMBYTES_C` /
+  CTR-DRBG via `sqisign_common_test`) so signing and key generation are seeded
+  from JavaScript (`randombytes_init`) instead of relying on OS entropy inside WASM.
+- Reproducibility anchor: `vendor.lock.json` → `sqisign-native.treeHash`
+  (content hash of this tree; upstream git metadata removed on vendoring).
+- License and third-party notices remain in the vendored upstream files
+  (`LICENSE`, `NOTICE`).

@@ -9,6 +9,7 @@ pycparser
 wasm/build
 wasm/audit-build
 wasm/build-sqisign-cmake
+.tmp-nist-v3
 npm-publishing-notes.md
 website/build
 website/.docusaurus

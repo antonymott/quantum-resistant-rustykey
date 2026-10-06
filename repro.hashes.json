@@ -14,8 +14,8 @@
 		"src/vendor/falcon1024.js": "63facd128a76dd07e9a4e0d0d056a89ba6d335ec02306348fe918b7fddea212d",
 		"src/vendor/mldsa65.js": "35b8aa8b75c370c3fd981d8bcc859f864da24ae5e69cded7c75439119363bfbb",
 		"src/vendor/mldsa87.js": "b26415d6773fe415ee556a397ed847f6bc8418f0586f409b7fc8173e6ec5550c",
-		"src/vendor/sqisignlvl1.js": "ccdd35067186548563777adb3ef77a4b2c307e7f757d8179d48a7e3e64af3c35",
-		"src/vendor/sqisignlvl3.js": "55f14064aeb4764e907e76cfcb153e0ce85351798684dbb778d60646e98793bd",
-		"src/vendor/sqisignlvl5.js": "7b1d574c98be3eb581e39b4b7f8b2021e4a61897159825ae5f1efc225b81d58e"
+		"src/vendor/sqisignlvl1.js": "f1f57e6da90a5097f8d7b20555bb03cf65efd6af679eb1227c9c1daaec1be064",
+		"src/vendor/sqisignlvl3.js": "c2faf97e2444a551d860f8e3b988e62f10b01f1460230594008d351603192e54",
+		"src/vendor/sqisignlvl5.js": "9fab6cc4411f0fe206ca7bc2dffddbf9d2cd6005e101af9176945484955f4ff9"
 	}
 }

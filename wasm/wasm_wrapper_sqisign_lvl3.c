@@ -79,6 +79,7 @@ sqisign_lvl3_verify(const uint8_t *sig, size_t sig_len, const uint8_t *msg,
 	if (sig_len != (size_t)CRYPTO_BYTES) {
 		return 1;
 	}
-	return sqisign_verify(msg, (unsigned long long)msg_len, sig,
-		(unsigned long long)sig_len, pk);
+	/* nist-v3: sqisign_verify(sig, siglen, m, mlen, pk) — not (m, sig). */
+	return crypto_sign_verify(sig, (unsigned long long)sig_len, msg,
+		(unsigned long long)msg_len, pk);
 }

@@ -13,9 +13,9 @@ This page is for **cryptographic reviewers** (upstream C, WASM build, browser �
 | --- | --- |
 | Upstream | [SQISign/the-sqisign](https://github.com/SQISign/the-sqisign) |
 | Vendored tree | `vendor/sqisign-native/` (pruned; see `SOURCE.txt`) |
-| Pin | Content hash in `vendor.lock.json` → `sqisign-native.treeHash` (308 files) |
+| Pin | Content hash in `vendor.lock.json` → `sqisign-native.treeHash` (398 files; `nist-v3`) |
 | Build type | `SQISIGN_BUILD_TYPE=ref` only (portable reference backend) |
-| GMP | `MINI` (bundled mini-gmp) |
+| Integers | in-tree `src/mp` (nist-v3; no GMP on the WASM path) |
 
 The vendored tree is **not** a raw `git clone` checkout (CMake patches, pruned `apps/` / `test/`). The **tree hash** is the reproducibility anchor.
 
