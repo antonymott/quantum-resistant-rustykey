@@ -1,5 +1,11 @@
 # website
 
+## 0.1.1
+
+### Patch Changes
+
+- SQIsign specification Version 3.0 (2026-09-01)
+
 ## 0.1.0
 
 ### Minor Changes
