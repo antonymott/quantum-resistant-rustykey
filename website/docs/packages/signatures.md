@@ -7,6 +7,8 @@ description: Shared signature API for SQIsign, FN-DSA, and ML-DSA.
 
 All signature variants expose the same surface: `keypair()`, `sign()`, `verify()`, `buffer_to_string()` — typed as [`IFnDsa`](../reference/api) (types ship with the package; no `@types/…` install).
 
+ML-DSA `sign()` / `verify()` take the raw caller message and apply FIPS 204 pure mode with an empty context (`M' = 0x00 || 0x00 || M`).
+
 :::note SQIsign performance
 Level 1 signing can take seconds (or longer) depending on hardware. Prefer **sign-once, verify-many** for certificates and firmware-style use.
 :::

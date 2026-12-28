@@ -19,7 +19,7 @@ Measured on a standard Node.js / WASM development environment — your numbers w
 
 ## Known Answer Tests
 
-CI checks **verify** against NIST / reference vectors (count=0 `.rsp` excerpts inlined in `src/sqisign-kat-lvl1.ts`). **Sign/keygen KAT** regression is not in default CI (runtime). L1 sign→verify round-trip is covered in `src/index.test.ts`.
+CI checks **verify** against NIST / reference vectors (count=0 `.rsp` excerpts inlined in `src/sqisign-kat-lvl1.ts`; ML-DSA uses ACVP FIPS 204 pure empty-context sigGen vectors in `src/mldsa-kat.ts`). **Sign/keygen KAT** regression is not in default CI (runtime). L1 sign→verify round-trip is covered in `src/index.test.ts`. ML-DSA tests also cross-check empty-context signatures against `@noble/post-quantum`.
 
 ### ML-DSA-3
 

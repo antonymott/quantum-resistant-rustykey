@@ -12,8 +12,8 @@
 		"src/vendor/mlkem1024.js": "53f486d1f88e821cd7a11083ca606f929c6b62eef8723ce166dd162ad173a69d",
 		"src/vendor/falcon512.js": "fbed5faa2c0ca7f7e832847c00f3ba0ca735dd18735fca30fb3053bf364166ec",
 		"src/vendor/falcon1024.js": "63facd128a76dd07e9a4e0d0d056a89ba6d335ec02306348fe918b7fddea212d",
-		"src/vendor/mldsa65.js": "35b8aa8b75c370c3fd981d8bcc859f864da24ae5e69cded7c75439119363bfbb",
-		"src/vendor/mldsa87.js": "b26415d6773fe415ee556a397ed847f6bc8418f0586f409b7fc8173e6ec5550c",
+		"src/vendor/mldsa65.js": "c56a330ca55124729a6fb6b7635c65ef1b606807e06540abe08877d692abb8e3",
+		"src/vendor/mldsa87.js": "c63077b6949563f3ba24e0f79d573439700bbb880fd50d1aa1f1f409f51ee61a",
 		"src/vendor/sqisignlvl1.js": "f1f57e6da90a5097f8d7b20555bb03cf65efd6af679eb1227c9c1daaec1be064",
 		"src/vendor/sqisignlvl3.js": "c2faf97e2444a551d860f8e3b988e62f10b01f1460230594008d351603192e54",
 		"src/vendor/sqisignlvl5.js": "9fab6cc4411f0fe206ca7bc2dffddbf9d2cd6005e101af9176945484955f4ff9"
