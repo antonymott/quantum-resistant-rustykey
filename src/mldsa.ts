@@ -177,6 +177,7 @@ class MlDsaWrapper implements IFnDsa {
 			Promise.resolve(private_key),
 		]).then(([module, sk]) => {
 			const api = getApi(this.variant);
+			// Raw caller message; WASM applies FIPS 204 pure empty-context M'.
 			const msg = asBytes(message);
 			const key = asBytes(sk);
 			const rnd = crypto.getRandomValues(
@@ -218,6 +219,7 @@ class MlDsaWrapper implements IFnDsa {
 		]).then(([module, pk]) => {
 			const api = getApi(this.variant);
 			const sig = asBytes(signature);
+			// Raw caller message; WASM applies FIPS 204 pure empty-context M'.
 			const msg = asBytes(message);
 			const key = asBytes(pk);
 			return withStack(module, (alloc) => {

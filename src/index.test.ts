@@ -1,3 +1,4 @@
+import { ml_dsa65, ml_dsa87 } from "@noble/post-quantum/ml-dsa.js";
 import { describe, expect, it } from "vitest";
 import {
 	loadFnDsa512,
@@ -283,28 +284,74 @@ describe("quantum-resistant-rustykey (mlkem-wasm adapter)", () => {
 		expect(await sq.verify(signature, message, pk)).toBe(true);
 	}, 120_000);
 
-	it("verifies ML-DSA-65 against a NIST FIPS 204 KAT vector", async () => {
+	it("verifies ML-DSA-65 against a NIST FIPS 204 pure empty-context KAT vector", async () => {
 		const mldsa = await loadMlDsa3();
 		const pk = fromHex(MLDSA65_KAT_PK_HEX);
 		const msg = fromHex(MLDSA65_KAT_MSG_HEX);
 		const sig = fromHex(MLDSA65_KAT_SIG_HEX);
 		expect(await mldsa.verify(sig, msg, pk)).toBe(true);
+		expect(ml_dsa65.verify(sig, msg, pk)).toBe(true);
 
 		const bad = new Uint8Array(sig);
 		bad[0] ^= 1;
 		expect(await mldsa.verify(bad, msg, pk)).toBe(false);
 	});
 
-	it("verifies ML-DSA-87 against a NIST FIPS 204 KAT vector", async () => {
+	it("verifies ML-DSA-87 against a NIST FIPS 204 pure empty-context KAT vector", async () => {
 		const mldsa = await loadMlDsa5();
 		const pk = fromHex(MLDSA87_KAT_PK_HEX);
 		const msg = fromHex(MLDSA87_KAT_MSG_HEX);
 		const sig = fromHex(MLDSA87_KAT_SIG_HEX);
 		expect(await mldsa.verify(sig, msg, pk)).toBe(true);
+		expect(ml_dsa87.verify(sig, msg, pk)).toBe(true);
 
 		const bad = new Uint8Array(sig);
 		bad[0] ^= 1;
 		expect(await mldsa.verify(bad, msg, pk)).toBe(false);
+	});
+
+	it("interoperates ML-DSA-65 empty-context signatures with @noble/post-quantum", async () => {
+		const mldsa = await loadMlDsa3();
+		const kp = mldsa.keypair();
+		const publicKey = (await kp.get("public_key")) as Uint8Array;
+		const privateKey = (await kp.get("private_key")) as Uint8Array;
+		const message = new TextEncoder().encode("mldsa65-empty-context");
+
+		const signature = await mldsa.sign(message, privateKey);
+		expect(ml_dsa65.verify(signature, message, publicKey)).toBe(true);
+
+		const nobleKeys = ml_dsa65.keygen();
+		const nobleSig = ml_dsa65.sign(message, nobleKeys.secretKey);
+		expect(await mldsa.verify(nobleSig, message, nobleKeys.publicKey)).toBe(
+			true,
+		);
+
+		const unprefixed = ml_dsa65.internal.sign(message, nobleKeys.secretKey);
+		expect(await mldsa.verify(unprefixed, message, nobleKeys.publicKey)).toBe(
+			false,
+		);
+	});
+
+	it("interoperates ML-DSA-87 empty-context signatures with @noble/post-quantum", async () => {
+		const mldsa = await loadMlDsa5();
+		const kp = mldsa.keypair();
+		const publicKey = (await kp.get("public_key")) as Uint8Array;
+		const privateKey = (await kp.get("private_key")) as Uint8Array;
+		const message = new TextEncoder().encode("mldsa87-empty-context");
+
+		const signature = await mldsa.sign(message, privateKey);
+		expect(ml_dsa87.verify(signature, message, publicKey)).toBe(true);
+
+		const nobleKeys = ml_dsa87.keygen();
+		const nobleSig = ml_dsa87.sign(message, nobleKeys.secretKey);
+		expect(await mldsa.verify(nobleSig, message, nobleKeys.publicKey)).toBe(
+			true,
+		);
+
+		const unprefixed = ml_dsa87.internal.sign(message, nobleKeys.secretKey);
+		expect(await mldsa.verify(unprefixed, message, nobleKeys.publicKey)).toBe(
+			false,
+		);
 	});
 
 	it("verifies SLH-DSA-SHA2-128s against a NIST FIPS 205 KAT vector", async () => {
